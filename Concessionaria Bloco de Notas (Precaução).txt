@@ -1,0 +1,554 @@
+Classe Main -----------------------------------------------------------------------------------------------
+import java.util.Scanner;
+
+public class Main
+{
+    static Scanner entrada = new Scanner(System.in);
+    public static boolean loginConfirmado = false;
+
+    public static void main(String[] args)
+    {
+        int escolha = 0;
+        do
+        {
+            Veiculo.veiculosCadastrados();
+
+            System.out.println("\n=-=-=-=-=-=-=-=-= | CONCESSIONARIA SEMINOVOS BH | =-=-=-=-=-=-=-=-=");
+            System.out.print(" # Você possui cadastro?:" + "\n[1] Sim" + "\n[2] Não");
+            System.out.println("\n=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=");
+            System.out.print("* Escolha uma opção (digite 1 ou 2): ");
+            String cadastro = entrada.nextLine();
+
+            if (cadastro.equals("1"))
+            {
+                loginConfirmado = Login.loginVendedor(entrada);
+            }
+            else if (cadastro.equals("2"))
+            {
+                Login.cadastroVendedor(entrada);
+            }
+            else
+            {
+                System.out.println(" # ERRO 404 - Opção não encontrada!");
+            }
+
+        }while(!loginConfirmado);
+
+        do
+        {
+            System.out.println("\n=-=-=-=-=-=-=-=-=-=-=-= | Menu | =-=-=-=-=-=-==-=-=-=-=-=");
+            System.out.println("| [1] Cadastrar Funcionário / Lista de Funcionários     |");
+            System.out.println("| [2] Cadastrar Cliente / Lista de Clientes             |");
+            System.out.println("| [3] Gerenciar Veículos                                |");
+            System.out.println("| [4] Vendas / Histórico de Vendas                      |");
+            System.out.println("| [5] Fechar Programa                                   |");
+            System.out.println("=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=");
+            System.out.print("\n * Escolha (Digite o número correspondente): ");
+
+            escolha = entrada.nextInt();
+
+            entrada.nextLine(); // Fantasma para o nextInt não "comer" o '\n (Enter)';,,
+
+            switch (escolha) {
+                case 1:
+
+                    System.out.println("\n- - - - - - - | Gerenciar  Vendedores | - - - - - - -");
+                    System.out.println("| [1] Fazer Cadastro                                |");
+                    System.out.println("| [2] Lista de Vendedores                           |");
+                    System.out.println("- - - - - - - - - - - - - - - - - - - - - - - - - - -");
+                    System.out.print(" * Escolha (Digite o número correspondente): ");
+                    escolha = entrada.nextInt();
+
+                    entrada.nextLine(); // Fantasma para o nextInt não "comer" o '\n (Enter)';
+
+                    if(escolha == 1)
+                    {
+                        Vendedor.vendedorCadastro(entrada);
+                    }
+                    else if(escolha == 2)
+                    {
+                        Vendedor.vendedorLista(entrada);
+                    }
+                    else
+                    {
+                        System.out.println(" # ERRO 404 - Opção não encontrada!");
+                    }
+                    break;
+
+                case 2:
+
+                    System.out.println("\n- - - - - - - | Gerenciar  Clientes | - - - - - - -");
+                    System.out.println("| [1] Fazer Cadastro                              |");
+                    System.out.println("| [2] Lista de Clientes                           |");
+                    System.out.println("- - - - - - - - - - - - - - - - - - - - - - - - - -");
+                    System.out.print(" * Escolha (Digite o número correspondente): ");
+                    escolha = entrada.nextInt();
+
+                    entrada.nextLine(); // Fantasma para o nextInt não "comer" o '\n (Enter)';
+
+                    if(escolha == 1)
+                    {
+                        Cliente.clienteCadastro(entrada);
+                    }
+                    else if(escolha == 2)
+                    {
+                        Cliente.clienteLista(entrada);
+                    }
+                    else
+                    {
+                        System.out.println(" # ERRO 404 - Opção não encontrada!");
+                    }
+                    break;
+
+                case 3:
+
+                    System.out.println("\n- - - - - - - | Gerenciar  Carros | - - - - - - - -");
+                    System.out.println("| [1] Fazer Cadastro do Veículo                   |");
+                    System.out.println("| [2] Lista de Veículos                           |");
+                    System.out.println("| [3] Alterar Status do Veículo                   |");
+                    System.out.println("- - - - - - - - - - - - - - - - - - - - - - - - - -");
+                    System.out.print(" * Escolha (Digite o número correspondente): ");
+                    escolha = entrada.nextInt();
+
+                    entrada.nextLine(); // Fantasma para o nextInt não "comer" o '\n (Enter)';
+
+                    if(escolha == 1)
+                    {
+                        Veiculo.veiculoCadastro(entrada);
+                    }
+                    else if(escolha == 2)
+                    {
+                        Veiculo.veiculoLista(entrada);
+                    }
+                    else if (escolha == 3)
+                    {
+                        Veiculo.veiculoStatus(entrada);
+                    }
+                    else
+                    {
+                        System.out.println(" # ERRO 404 - Opção não encontrada!");
+                    }
+                    break;
+
+                case 4:
+
+                    System.out.println("\n- - - - - - - | Gerenciar  Vendas | - - - - - - - -");
+                    System.out.println("| [1] Anotar Veículos Vendidos                    |");
+                    System.out.println("| [2] Histórico de Vendas                         |");
+                    System.out.println("- - - - - - - - - - - - - - - - - - - - - - - - - -");
+                    System.out.print(" * Escolha (Digite o número correspondente): ");
+                    escolha = entrada.nextInt();
+
+                    entrada.nextLine(); // Fantasma para o nextInt não "comer" o '\n (Enter)';
+
+                    if(escolha == 1)
+                    {
+                        Vendas.cadastrarVendas(entrada);
+                    }
+                    else if(escolha == 2)
+                    {
+                        Vendas.vendasHistorico();
+                    }
+                    else
+                    {
+                        System.out.println(" # ERRO 404 - Opção não encontrada!");
+                    }
+
+                    break;
+
+                case 5:
+
+                    System.out.println("\n\n# A CONCESSIONARIA SEMINOVOS BH agradece pela preferência! \n\nFechando programa...");
+
+                    break;
+
+                default:
+
+                    System.out.println(" # ERRO 404 - Opção não encontrada!");
+
+                    break;
+            }
+
+        } while(escolha != 5);
+
+        entrada.close();
+    }
+}
+
+Classe Login ------------------------------------------------------------------------------------------
+
+import java.util.Scanner;
+
+public class Login
+{
+    public static String[] nomeCadastro = new String[11];
+    public static String[] senhaCadastro = new String[11];
+    public static int contadorCadastro = 0;
+
+    public static void cadastroVendedor(Scanner entrada)
+   {
+       boolean cadastroConfirmado = false;
+
+       if (contadorCadastro > 10)
+       {
+           System.out.println("\n# Limite de cadastros atingido!");
+           System.out.println("# Consulte o seu Gerente para exceder esse limite!");
+       }
+
+       else
+       {
+           do
+           {
+               System.out.println("\n=-=-=-=-=-=-=-=-=-= | Fazer  Cadastro | =-=-=-=-=-=-=-=-=-=");
+
+               System.out.println("Atenção só é permitido até 10 cadastros (" + contadorCadastro + "/10)");
+
+
+               System.out.print("\n - Nome: ");
+               nomeCadastro[contadorCadastro] = entrada.nextLine();
+
+               System.out.print(" - Senha: ");
+               senhaCadastro[contadorCadastro] = entrada.nextLine();
+
+
+               if (nomeCadastro[contadorCadastro] == null && senhaCadastro[contadorCadastro] == null) {
+                   System.out.println(" # ERRO: Nome/Senha inseridos Invalido(s)!");
+               } else {
+                   System.out.println("\n# Parabéns " + nomeCadastro[contadorCadastro] + " seu cadastro foi feito com sucesso!");
+                   contadorCadastro++;
+                   cadastroConfirmado = true;
+               }
+
+               System.out.println("=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=");
+
+           } while (!cadastroConfirmado);
+       }
+   }
+
+    public static boolean loginVendedor(Scanner entrada)
+    {
+        do
+        {
+            System.out.println("\n=-=-=-=-=-=-=-=-= | Tela de Login | =-=-=-=-=-=-=-=-=");
+
+            System.out.println("# Digite 'exit' se quiser voltar pra tela inicial");
+
+            System.out.print("\n - Nome: ");
+            String nome = entrada.nextLine();
+
+            if(nome.equals("exit")){return false;};
+
+            System.out.print(" - Senha: ");
+            String senha = entrada.nextLine();
+
+            for(int i = 0; i < contadorCadastro; i++)
+            {
+                if(nome.equals(nomeCadastro[i]) && senha.equals(senhaCadastro[i]))
+                {
+                    System.out.println("\n# Login feito com sucesso! Seja bem vindo " + nomeCadastro[i]+"!");
+                    System.out.println("=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=");
+                    return true;
+                }
+            }
+
+            System.out.println("\n# ERRO: Nome/Senha inseridos Invalido(s)!");
+
+            System.out.println("=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=");
+        } while(true);
+    }
+
+}
+
+
+Classe Cliente ----------------------------------------------------------------------------------------
+
+import java.util.Scanner;
+
+public class Cliente
+{
+    public static String[] nomeCliente = new String[100];
+    public static String[] cpfCliente = new String[100];
+    public static int contadorC = 0;
+
+    public static void clienteCadastro(Scanner entrada)
+    {
+
+            System.out.println("- - - - - - - | Cadastro do Cliente | - - - - - - -");
+            System.out.print(" - Insira o Nome: ");
+            nomeCliente[contadorC] = entrada.nextLine();
+
+            System.out.print(" - Insira o CPF: ");
+            cpfCliente[contadorC] = entrada.nextLine();
+
+            System.out.println("\n# Cadastro feito com sucesso!");
+            System.out.println("- - - - - - - - - - - - - - - - - - - - - - - - - -");
+
+
+        contadorC++;
+
+    }
+
+    public static void clienteLista(Scanner entrada)
+    {
+
+        System.out.println("\n=-=-=-=-=-=-=-=-= | Lista de Clientes | =-=-=-=-=-=-=-=-=");
+
+        if(contadorC == 0)
+        {
+            System.out.println("\n# Lista de Clientes vazia...\n");
+        }
+
+        else
+        {
+            for (int i = 0; i < contadorC; i++)
+            {
+                System.out.println(i + 1 + " - Nome: " + nomeCliente[i] + " | CPF: " + cpfCliente[i]);
+            }
+        }
+        System.out.println("=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=\n");
+    }
+
+}
+
+
+Classe Vendedor ---------------------------------------------------------------------------------------
+
+
+import java.util.Scanner;
+
+public class Vendedor
+{
+    public static String[] nomeVendedor = new String[100];
+    public static String[] cpfVendedor = new String[100];
+    public static int contadorV = 0;
+
+    public static void vendedorCadastro(Scanner entrada)
+    {
+
+        System.out.println("- - - - - - - | Cadastro do Vendedor | - - - - - - -");
+        System.out.print(" - Insira o Nome: ");
+        nomeVendedor[contadorV] = entrada.nextLine();
+
+        System.out.print(" - Insira o CPF: ");
+        cpfVendedor[contadorV] = entrada.nextLine();
+
+        System.out.println("\n# Cadastro feito com sucesso!");
+        System.out.println("- - - - - - - - - - - - - - - - - - - - - - - - - -");
+
+
+        contadorV++;
+
+    }
+
+    public static void vendedorLista(Scanner entrada)
+    {
+        System.out.println("=-=-=-=-=-=-=-=-=-= | Lista de Vendedores | =-=-=-=-=-=-=-=-=-=");
+
+
+        if(contadorV == 0)
+        {
+            System.out.println("\n# Lista de Vendedores vazia...\n");
+        }
+
+        else
+        {
+            for (int i = 0; i < contadorV; i++)
+            {
+                System.out.println(i + 1 + " - Nome: " + nomeVendedor[i] + " | CPF: " + cpfVendedor[i]);
+            }
+        }
+        System.out.println("=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=\n");
+    }
+
+}
+
+
+Classe Veiculo ----------------------------------------------------------------------------------------
+
+import java.util.Scanner;
+
+public class Veiculo
+{
+    public static String[] veiculoMarca = new String[100];
+    public static String[] veiculoModelo = new String[100];
+    public static String[] veiculoPreco = new String[100];
+    public static String[] veiculoStatus = new String[100];
+
+    public static int contadorVe = 0;
+
+    public static void veiculosCadastrados()
+    {
+        veiculoMarca[0] = "Fiat"; veiculoModelo[0] = "Argo (1.0)"; veiculoPreco[0] = "89.000,00"; veiculoStatus[0] = "Disponível";
+        veiculoMarca[1] = "Fiat"; veiculoModelo[1] = "Mobi(1.0)"; veiculoPreco[1] = "75.000,00"; veiculoStatus[1] = "Disponível";
+        veiculoMarca[2] = "Nissan"; veiculoModelo[2] = "Kicks (1.6)"; veiculoPreco[2] = "118.000,00"; veiculoStatus[2] = "Disponível";
+        veiculoMarca[3] = "Hyundai"; veiculoModelo[3] = "Creta (1.0T)"; veiculoPreco[3] = "145.00,00"; veiculoStatus[3] = "Disponível";
+        veiculoMarca[4] = "Jeep"; veiculoModelo[4] = "Compass"; veiculoPreco[4] = "180.000,00"; veiculoStatus[4] = "Disponível";
+
+        contadorVe = 5;
+    }
+    public static void veiculoCadastro(Scanner entrada)
+    {
+        System.out.println("- - - - - - - | Cadastro do Veículo | - - - - - - -");
+        System.out.print(" - Insira a Marca: ");
+        veiculoMarca[contadorVe] = entrada.nextLine();
+
+        System.out.print(" - Insira o Modelo: ");
+        veiculoModelo[contadorVe] = entrada.nextLine();
+
+        System.out.print(" - Insira o Preço: R$ ");
+        veiculoPreco[contadorVe] = entrada.nextLine();
+
+        System.out.print(" - Insira o Status(Disponível / Vendido): ");
+        veiculoStatus[contadorVe] = entrada.nextLine();
+
+        System.out.println("\n# Cadastro feito com sucesso!");
+        System.out.println("- - - - - - - - - - - - - - - - - - - - - - - - - -");
+
+
+        contadorVe++;
+    }
+
+    public static void veiculoLista(Scanner entrada)
+    {
+        System.out.println("=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-= | Lista de Veículos | =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=");
+
+        for(int i = 0; i < contadorVe; i++)
+        {
+            System.out.println(i+1 + " - Marca: " + veiculoMarca[i] + " | Modelo: " + veiculoModelo[i] + " | Preço: R$" + veiculoPreco[i] + " - { Status: " + veiculoStatus[i] + " }");
+        }
+
+        System.out.println("=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=\n");
+    }
+
+    public static void veiculoStatus(Scanner entrada)
+    {
+        System.out.println("=-=-=-=-=-=-=-=-= | Alterar Status dos Veículos | =-=-=-=-=-=-=-=-=");
+
+        System.out.print("\n - Insira o número do veículo: ");
+        int veiculoNum = entrada.nextInt();
+        System.out.println("# Veículo: " + veiculoMarca[veiculoNum - 1 ]+ " | " + veiculoModelo[veiculoNum - 1] + " selecionado!");
+        entrada.nextLine(); // Fantasma para o nextInt não "comer" o '\n (Enter)';
+
+
+        System.out.println("\n- - - | *Status | - - -");
+        System.out.println("| [1] Disponível      |");
+        System.out.println("| [2] Vendido         |");
+        System.out.println("| [3] Reservado       |");
+        System.out.println("| [4] Em manutenção   |");
+        System.out.println("- - - - - - - - - - - -");
+
+        System.out.print("\n * Escolha qual Status deseja inserir no lugar: ");
+        int escolha = entrada.nextInt();
+        switch (escolha)
+        {
+            case 1: veiculoStatus[veiculoNum - 1] = "Disponivel";
+
+                break;
+            case 2: veiculoStatus[veiculoNum - 1] = "Vendido";
+
+                break;
+            case 3: veiculoStatus[veiculoNum - 1] = "Reservado";
+
+                break;
+            case 4: veiculoStatus[veiculoNum - 1] = "Em manutenção";
+
+                break;
+            default:
+                System.out.println("# ERRO 404 - Opção não encontrada!");
+                break;
+        }
+
+        System.out.println("\n# Status do carro: " + veiculoMarca[veiculoNum - 1 ]+ " | " + veiculoModelo[veiculoNum - 1] + " alterado com sucesso!");
+        System.out.println("=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=");
+    }
+}
+
+Classe Vendas ----------------------------------------------------------------------------------------
+
+
+import java.util.Scanner;
+
+public class Vendas
+{
+    public static int[] vendaCliente = new int[100];
+    public static int[] vendaVeiculo = new int[100];
+    public static int contadorVendas = 0;
+
+    public static void cadastrarVendas(Scanner entrada)
+    {
+        System.out.println("\n=-=-=-=-=-=-=-=-=-=-= | Listar as Vendas | =-=-=-=-=-=-=-=-=-=-=-=\n");
+
+        Cliente.clienteLista(null);
+        Veiculo.veiculoLista(null);
+
+        System.out.println("# Digite '0' para retornar ao Menu.");
+
+        System.out.print("\n * Escolha o CLIENTE, inserindo o número correspondente: ");
+        int escolha1 = entrada.nextInt();
+        if(escolha1 == 0){ return;}
+
+        System.out.print("\n * Escolha o VEÍCULO (disponível), inserindo o número correspondente: ");
+        int escolha2 = entrada.nextInt();
+        if(escolha1 == 0){ return;}
+
+        int clienteIdx = escolha1 - 1;
+        int veiculoIdx = escolha2 - 1;
+
+        if(Cliente.nomeCliente[clienteIdx] == null)
+        {
+            System.out.println("# Atenção! Não foi possível lista essa venda!");
+            System.out.println("# O cliente selecionado não existe, confira e tente novamente.");
+        }
+
+        else if(Veiculo.veiculoStatus[veiculoIdx].equals("Disponível") && Cliente.nomeCliente[clienteIdx] != null)
+        {
+            Veiculo.veiculoStatus[veiculoIdx] = "Vendido";
+
+            System.out.println("\n# Venda efetuada com sucesso!");
+
+            vendaCliente[contadorVendas] = clienteIdx;
+            vendaVeiculo[contadorVendas] = veiculoIdx;
+
+            contadorVendas++;
+        }
+
+        else
+        {
+            System.out.println("# Atenção! Não foi possível lista essa venda!");
+            System.out.println("# O veículo selecionado está " + Veiculo.veiculoStatus[veiculoIdx]);
+        }
+
+
+        System.out.println("=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-\n");
+    }
+
+    public static void vendasHistorico()
+    {
+
+        System.out.println("\n=-=-=-=-=-=-=-=-=-=-= | Histórico de Vendas | =-=-=-=-=-=-=-=-=-=-=-=-");
+
+        if(contadorVendas == 0)
+        {
+            System.out.println("\n# Histórico de Vendas vazio...\n");
+        }
+
+        else
+        {
+            for (int i = 0; i < contadorVendas; i++)
+            {
+                int clienteIndice = vendaCliente[i];
+                int veiculoIndice = vendaVeiculo[i];
+
+                System.out.println("\n- - - - - - - - - - - - - - - - - -");
+                System.out.println("#" + contadorVendas + "º Venda ");
+                System.out.println("Cliente: " + Cliente.nomeCliente[clienteIndice]);
+                System.out.println("Veiculo: " + Veiculo.veiculoMarca[veiculoIndice] + " " + Veiculo.veiculoModelo[veiculoIndice] + "\n");
+                System.out.println("- - - - - - - - - - - - - - - - - -");
+            }
+        }
+        System.out.println("=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-==-=-=-=-=-=-=-=-=-=-=-=\n");
+    }
+
+}
+
+
