@@ -74,7 +74,7 @@ public class Vendas
                 System.out.println("\n- - - - - - - - - - - - - - - - - -");
                 System.out.println("#" + contadorVendas + "º Venda ");
                 System.out.println("Cliente: " + Cliente.nomeCliente[clienteIndice]);
-                System.out.println("Veiculo: " + Veiculo.veiculoMarca[veiculoIndice] + " " + Veiculo.veiculoModelo[veiculoIndice] + "\n");
+                System.out.println("Veiculo: " + Veiculo.veiculoMarca[veiculoIndice] + " " + Veiculo.veiculoModelo[veiculoIndice]);
                 System.out.println("- - - - - - - - - - - - - - - - - -");
             }
         }

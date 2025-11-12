@@ -7,10 +7,12 @@ public class Main
 
     public static void main(String[] args)
     {
+        GerenciadorDeArquivos.carregarDados();
+
+
         int escolha = 0;
         do
         {
-            Veiculo.veiculosCadastrados();
 
             System.out.println("\n=-=-=-=-=-=-=-=-= | CONCESSIONARIA SEMINOVOS BH | =-=-=-=-=-=-=-=-=");
             System.out.print(" # Você possui cadastro?:" + "\n[1] Sim" + "\n[2] Não");
@@ -157,7 +159,7 @@ public class Main
 
                 case 5:
 
-                    System.out.println("\n\n# A CONCESSIONARIA SEMINOVOS BH agradece pela preferência! \n\nFechando programa...");
+                    System.out.println("\n\n# A CONCESSIONARIA SEMINOVOS BH agradece pela preferência! \n# Fechando programa...");
 
                     break;
 
@@ -169,6 +171,9 @@ public class Main
             }
 
         } while(escolha != 5);
+
+        System.out.println("\n# Salvando dados antes de fechar...");
+        GerenciadorDeArquivos.salvarDados();
 
         entrada.close();
     }
